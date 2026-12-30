@@ -66,6 +66,12 @@ out["lives"] = lives
 if flags:
     out["flags"] = flags
 
+# spider jar 镜像：TV 端 TLS 栈不支持 raw.githubusercontent.com 的 HTTPS，
+# 且 11405.kstore.space 的 HTTPS 也拉不动，故指向局域网 HTTP 镜像
+SPIDER_PATHS = ["http://192.168.1.200:8899/spider.jar"]
+if SPIDER_PATHS:
+    out["spider"] = SPIDER_PATHS[0]
+
 dest = os.path.join(root, "merged.json")
 data = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
 with open(dest, "w", encoding="utf-8") as f:
